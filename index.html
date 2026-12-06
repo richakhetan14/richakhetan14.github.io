@@ -3,37 +3,307 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Your Name - Portfolio</title>
+  <title>Richa Kumari Khetan | Investment Banking Operations Portfolio</title>
   <style>
-    body { font-family: Arial, sans-serif; max-width: 800px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #333; }
-    h1 { margin-bottom: 5px; }
-    .card { border: 1px solid #ddd; border-radius: 8px; padding: 16px; margin: 16px 0; }
-    a { color: #0366d6; text-decoration: none; font-weight: bold; }
+    :root {
+      --bg-main: #0c0d10;
+      --bg-card: #15171c;
+      --bg-elevated: #1d2027;
+      --gold: #d4af37;
+      --gold-light: #e8cb68;
+      --text-main: #f4f1ea;
+      --text-muted: #b5afa2;
+      --border-gold: rgba(212, 175, 55, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.65;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+
+    .hero {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+      background: linear-gradient(145deg, #16181f 0%, #101116 100%);
+      border: 1px solid var(--border-gold);
+      border-radius: 14px;
+      padding: 28px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .profile-img {
+      width: 148px;
+      height: 148px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--gold);
+      flex-shrink: 0;
+      background-color: var(--bg-elevated);
+    }
+
+    .hero-content {
+      flex: 1;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      margin: 0 0 6px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: 2rem;
+      color: #ffffff;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .meta a {
+      color: var(--gold-light);
+      text-decoration: none;
+    }
+
+    .meta a:hover {
+      text-decoration: underline;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 7px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none;
+      transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-gold {
+      background-color: var(--gold);
+      color: #0c0d10;
+    }
+
+    .btn-gold:hover {
+      background-color: var(--gold-light);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      background-color: transparent;
+    }
+
+    .btn-outline:hover {
+      background-color: rgba(212, 175, 55, 0.12);
+    }
+
+    section {
+      margin-top: 28px;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 1.3rem;
+      color: var(--gold-light);
+      border-bottom: 1px solid var(--border-gold);
+      padding-bottom: 8px;
+    }
+
+    h3 {
+      margin: 6px 0 10px;
+      font-size: 1.2rem;
+      color: #ffffff;
+    }
+
+    p {
+      margin: 0 0 12px;
+      color: var(--text-main);
+    }
+
+    .aspiration-box {
+      background-color: var(--bg-elevated);
+      border-left: 4px solid var(--gold);
+      padding: 14px 18px;
+      border-radius: 0 8px 8px 0;
+      margin-top: 12px;
+      color: var(--text-main);
+    }
+
+    .aspiration-label {
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .skill-pill {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      padding: 7px 14px;
+      border-radius: 20px;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    .tag {
+      display: inline-block;
+      background-color: rgba(212, 175, 55, 0.14);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 14px;
+      margin-bottom: 10px;
+    }
+
+    ul {
+      margin: 12px 0 20px;
+      padding-left: 20px;
+      color: var(--text-main);
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    li strong {
+      color: var(--gold-light);
+    }
+
+    @media (max-width: 680px) {
+      .hero {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .meta, .actions, .skills-grid {
+        justify-content: center;
+      }
+    }
   </style>
 </head>
 <body>
-  <h1>Richa Kumari Khetan</h1>
-  <p class="contact">
-    +91 9234335137 | 
-    <a href="mailto:richakhetan1401@gmail.com">richakhetan1401@gmail.com</a> | 
-    <a href="https://www.linkedin.com/in/richa-kumari-khetan-878760443" target="_blank">LinkedIn</a>
-  </p>
+  <div class="container">
 
-  <h2>Projects &amp; Case Studies</h2>
+    <header class="hero">
+      <img src="Richa_Pic.jpeg" alt="Richa Kumari Khetan" class="profile-img">
+      <div class="hero-content">
+        <p class="eyebrow">MBA Finance &bull; CIBOP Graduate</p>
+        <h1>Richa Kumari Khetan</h1>
+        <div class="meta">
+          <span>Bangalore, India</span>
+          <span>&bull;</span>
+          <span>+91 9234335137</span>
+          <span>&bull;</span>
+          <a href="mailto:richakhetan1401@gmail.com">richakhetan1401@gmail.com</a>
+          <span>&bull;</span>
+          <a href="https://www.linkedin.com/in/richa-kumari-khetan-878760443" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </div>
+        <div class="actions">
+          <a class="btn btn-gold" href="Richa_Kumari_Khetan_Resume.pdf" download>Download Resume</a>
+          <a class="btn btn-outline" href="mailto:richakhetan1401@gmail.com?subject=Opportunity%20in%20Investment%20Banking%20%2F%20Finance">Write Email</a>
+          <a class="btn btn-outline" href="https://wa.me/919234335137?text=Hello%20Richa%2C%20I%20came%20across%20your%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener noreferrer">Connect on WhatsApp</a>
+        </div>
+      </div>
+    </header>
 
-  <div class="card">
-    <span class="tag">IB Operations &bull; Trade Lifecycle &bull; NSE &amp; BSE Equity Cash</span>
-    <h3>India's T+0 Same-Day Settlement</h3>
-    <p>
-      An end-to-end Investment Banking Operations case study analysing SEBI's phased rollout of optional T+0 same-day settlement across India's top 500 listed equity scrips, compressing the settlement clock from ~24 hours (T+1) to ~3 hours post-close (4:30 PM IST).
-    </p>
-    <ul>
-      <li><strong>6-Stage Compressed Lifecycle:</strong> Mapped front-to-back workflows from pre-trade compliance and 1:30 PM cutoff execution to Type 0 SSI enrichment, STP affirmation, NCL/ICCL novation, and 4:30 PM NSDL/CDSL payout.</li>
-      <li><strong>Treasury &amp; Collateral Management:</strong> Evaluated upfront margin/EPI funding, FPI INR pre-funding friction, intraday margin spikes (3x&ndash;5x), and dynamic dual-pool collateral optimisation across T+0 and T+1.</li>
-      <li><strong>3-Layer Intraday Reconciliation:</strong> Designed a continuous zero-touch STP reconciliation framework across Trade (OMS vs. Exchange), Securities (Ledger vs. NSDL/CDSL), and Cash (Nostro/Vostro).</li>
-      <li><strong>AI Enablement &amp; Governance:</strong> Explored AI exception engines, agentic AI SSI matching, ML-based predictive liquidity, and Human-in-the-Loop SEBI audit controls.</li>
-    </ul>
-    <a class="btn" href="India_T0_Same_Day_Settlement_Deck.pdf" target="_blank">View Full Case Study Deck (PDF)</a>
+    <section class="card">
+      <h2>About &amp; Career Aspiration</h2>
+      <p>
+        Detail-oriented MBA Finance graduate (8.24 CGPA) and completed Certified Investment Banking Operations Professional (CIBOP) program at Imarticus Learning. Equipped with strong foundational knowledge across front-to back trade lifecycle operations, derivatives, equities, fixed income securities, fund accounting, AML/KYC compliance, and financial statement analysis. Seeking an entry-level role in Investment Banking Operations, Financial Analysis, or Corporate Finance.
+      </p>
+      <div class="aspiration-box">
+        <span class="aspiration-label">Investment Banking Aspiration</span>
+        Focused on launching a high-impact career in Investment Banking Operations where precision, trade settlement discipline, regulatory compliance, and data-driven reconciliation support seamless capital markets execution.
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Core Skills</h2>
+      <div class="skills-grid">
+        <span class="skill-pill">Trade Lifecycle Operations</span>
+        <span class="skill-pill">Reconciliation</span>
+        <span class="skill-pill">Trade Settlement (T+0 / T+1)</span>
+        <span class="skill-pill">Microsoft Excel</span>
+        <span class="skill-pill">Equities &amp; Fixed Income</span>
+        <span class="skill-pill">Derivatives</span>
+        <span class="skill-pill">Fund Accounting</span>
+        <span class="skill-pill">AML / KYC Compliance</span>
+        <span class="skill-pill">Financial Statement Analysis</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Case Study</h2>
+      <span class="tag">IB Operations &bull; Trade Lifecycle &bull; NSE &amp; BSE Equity Cash</span>
+      <h3>India's T+0 Same-Day Settlement</h3>
+      <p>
+        An end-to-end Investment Banking Operations case study analysing SEBI's phased rollout of optional T+0 same-day settlement across India's top 500 listed equity scrips, compressing the settlement clock from ~24 hours (T+1) to ~3 hours post-close (4:30 PM IST).
+      </p>
+      <ul>
+        <li><strong>6-Stage Compressed Lifecycle:</strong> Mapped front-to-back workflows from pre-trade compliance and 1:30 PM cutoff execution to Type 0 SSI enrichment, STP affirmation, NCL/ICCL novation, and 4:30 PM NSDL/CDSL payout.</li>
+        <li><strong>Treasury &amp; Collateral Management:</strong> Evaluated upfront margin/EPI funding, FPI INR pre-funding friction, intraday margin spikes (3x&ndash;5x), and dynamic dual-pool collateral optimisation across T+0 and T+1.</li>
+        <li><strong>3-Layer Intraday Reconciliation:</strong> Designed a continuous zero-touch STP reconciliation framework across Trade (OMS vs. Exchange), Securities (Ledger vs. NSDL/CDSL), and Cash (Nostro/Vostro).</li>
+        <li><strong>AI Enablement &amp; Governance:</strong> Explored AI exception engines, agentic AI SSI matching, ML-based predictive liquidity, and Human-in-the-Loop SEBI audit controls.</li>
+      </ul>
+      <a class="btn btn-gold" href="India_T0_Same_Day_Settlement_Deck.pdf" target="_blank" rel="noopener noreferrer">View Full Case Study Deck (PDF)</a>
+    </section>
+
   </div>
 </body>
 </html>
